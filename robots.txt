@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://joashrf741.github.io/hishamclinic/sitemap.xml
+Sitemap: https://hishamclinic.pages.dev/sitemap.xml
