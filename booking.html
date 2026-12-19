@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<script>
+/* نسخة الصفحة — بيتغيّر مع كل نشر، ولو فيه نسخة أحدث بيحدّث نفسه مرة واحدة */
+(function () {
+  var BUILD = '20261219135518';
+  document.documentElement.setAttribute('data-build', BUILD);
+  try {
+    fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || !j.v || j.v === BUILD) return;
+        var k = 'bs-build-' + j.v;
+        try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) {}
+        location.replace(location.pathname + '?v=' + encodeURIComponent(j.v) + (location.hash || ''));
+      })
+      .catch(function () {});
+  } catch (e) {}
+})();
+</script>
+
+<title>احجز دورك | بيت الشفاء</title>
+<meta name="description" content="احجز دورك في عيادة بيت الشفاء — د. هشام أحمد عبدالنعيم، أخصائي أمراض الباطنة. اختار ميعادك من ٥ لـ ١١ مساءً وابعت بياناتك في دقيقة.">
+<meta name="theme-color" content="#0a6a66">
+<link rel="canonical" href="https://joashrf741.github.io/hishamclinic/booking.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="بيت الشفاء">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:url" content="https://joashrf741.github.io/hishamclinic/booking.html">
+<meta property="og:title" content="احجز دورك | بيت الشفاء">
+<meta property="og:description" content="اختار ميعادك في عيادة بيت الشفاء في دقيقة — من ٥ لـ ١١ مساءً.">
+<meta property="og:image" content="https://joashrf741.github.io/hishamclinic/assets/img/og-cover.jpg">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/img/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="assets/img/favicon.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="assets/css/style.css?v=20261219135518">
+<link rel="stylesheet" href="assets/css/booking.css?v=20261219135518">
+<link rel="stylesheet" href="assets/css/pages.css?v=20261219135518">
+<script>document.documentElement.className += ' js revealed';</script>
+</head>
+<body class="book-body">
+
+
+<div class="bgfx" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html" aria-label="بيت الشفاء — الصفحة الرئيسية">
+      <img class="brand-lockup" src="assets/img/lockup.png" alt="بيت الشفاء — Bayt Al-Shifa" width="600" height="197">
+    </a>
+    <a class="topbar-call topbar-back" href="index.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>رجوع</span>
+    </a>
+  </div>
+</header>
+
+<main class="bookpage" id="top">
+  <div class="wrap">
+
+    <div class="page-head">
+      <img class="ph-logo" src="assets/img/logo.png" alt="" width="320" height="308">
+      <h1 class="ph-title">احجز دورك</h1>
+      <p class="ph-sub">دقيقة واحدة، وميعادك محجوز</p>
+    </div>
+
+    <section class="quick" id="quick" aria-label="أقرب المواعيد النهاردة">
+      <p class="quick-t">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm-1 3v5.4l4.2 2.5 1-1.7-3.2-1.9V7z"/></svg>
+        أقرب ٣ مواعيد النهاردة
+      </p>
+      <div class="quick-chips" id="quickChips"></div>
+      <p class="quick-n">دوس على الميعاد وهيتحدد تحت — ولو الميعاد اتحجز قبلك بنكلمك.</p>
+    </section>
+
+    <div class="book-links">
+      <a class="book-link" href="cancel.html">تعديل أو إلغاء حجز</a>
+      <a class="book-link" href="#" data-share>شارك لينك الحجز</a>
+    </div>
+
+    <form class="book-form" id="bookForm" novalidate>
+
+      <section class="fcard" data-rv>
+        <div class="fcard-head">
+          <span class="step" aria-hidden="true">١</span>
+          <h2>بياناتك</h2>
+        </div>
+        <div class="field">
+          <label for="fName">الاسم</label>
+          <input id="fName" name="name" type="text" autocomplete="name" placeholder="الاسم بالكامل" required>
+        </div>
+        <div class="field">
+          <label for="fAge">السن</label>
+          <input id="fAge" name="age" type="number" inputmode="numeric" min="1" max="120" placeholder="مثال: ٤٥" required>
+        </div>
+        <div class="field">
+          <label for="fAddr">العنوان</label>
+          <input id="fAddr" name="address" type="text" autocomplete="street-address" placeholder="المنطقة، الشارع، رقم العمارة" required>
+        </div>
+        <div class="field">
+          <label for="fService">الخدمة المطلوبة</label>
+          <select id="fService" name="service" required>
+            <option value="">اختار الخدمة</option>
+            <option>كشف عام</option>
+            <option>متابعة سكر وضغط</option>
+            <option>الجهاز الهضمي والقولون والكبد</option>
+            <option>الزيارات المنزلية</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fPhone">رقم التليفون</label>
+          <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" required>
+          <p class="hint">هنكلمك على الرقم ده لو حصل أي تغيير في الميعاد.</p>
+        </div>
+      </section>
+
+      <section class="fcard" data-rv>
+        <div class="fcard-head">
+          <span class="step" aria-hidden="true">٢</span>
+          <h2>بيانات إضافية</h2>
+          <span class="opt-tag">اختياري</span>
+        </div>
+        <div class="field">
+          <label for="fAllergy">حساسية من إيه؟</label>
+          <textarea id="fAllergy" name="allergy" rows="2" placeholder="مثال: حساسية من البنسلين"></textarea>
+        </div>
+        <div class="field">
+          <label for="fMeds">أدوية بتاخدها حاليًا</label>
+          <textarea id="fMeds" name="meds" rows="2" placeholder="اسم الدوا وجرعته"></textarea>
+        </div>
+        <div class="field">
+          <label for="fChronic">أمراض مزمنة</label>
+          <textarea id="fChronic" name="chronic" rows="2" placeholder="مثال: سكر، ضغط، غدة"></textarea>
+        </div>
+        <div class="field">
+          <label for="fLabs">تحاليل أو أشعة سابقة</label>
+          <textarea id="fLabs" name="labs" rows="2" placeholder="اسم التحليل وتاريخه لو فاكره"></textarea>
+        </div>
+      </section>
+
+      <section class="fcard" data-rv>
+        <div class="fcard-head">
+          <span class="step" aria-hidden="true">٣</span>
+          <h2>صور التحاليل والأشعة</h2>
+          <span class="opt-tag">اختياري</span>
+        </div>
+        <p class="fnote">لحد ١٠ صور — وتقدر تشيل أي صورة قبل ما تبعت.</p>
+        <div class="up-grid" id="upGrid">
+          <label class="up-add" id="upAdd" for="fFiles">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span>ضيف صور</span>
+            <input id="fFiles" type="file" accept="image/*" multiple hidden>
+          </label>
+        </div>
+        <p class="up-count" id="upCount" aria-live="polite"></p>
+      </section>
+
+      <section class="fcard" data-rv>
+        <div class="fcard-head">
+          <span class="step" aria-hidden="true">٤</span>
+          <h2>الميعاد</h2>
+        </div>
+        <div class="dates" id="dates" role="group" aria-label="اختيار اليوم"></div>
+        <p class="fnote" id="slotNote">العيادة شغالة يوميًا من ٥ لـ ١١ مساءً — المواعيد كل نص ساعة.</p>
+        <div class="slots" id="slots" role="group" aria-label="اختيار الميعاد"></div>
+
+        <div class="slot-help">
+          <p class="slot-help-title">مش لاقي ميعاد مناسب؟</p>
+          <p class="slot-help-line">المواعيد كلها محجوزة — تواصل مع العيادة عشان نوفّرلك ميعاد</p>
+          <div class="cta">
+            <a class="btn btn-call" href="tel:01099639498"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.2 2.4 3.2 4.4 5.6 5.6l1.9-1.9c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V19c0 .6-.4 1-1 1-8.3 0-15-6.7-15-15 0-.6.4-1 1-1h3.1c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1l-2 1.9z"/></svg> اتصال</a>
+            <a class="btn btn-wa" href="https://wa.me/201099639498" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 0 1 0 16 8 8 0 0 1-4.1-1.1l-.4-.2-2.6.7.7-2.5-.2-.4A8 8 0 0 1 12 4zm-3 3.9c-.2 0-.5 0-.7.4-.3.4-.9 1-.9 2s.7 2 .8 2.1c.1.2 1.4 2.4 3.5 3.3 1.7.7 2.1.6 2.5.6.5 0 1.5-.5 1.7-1.1.2-.6.2-1 .2-1.1-.1-.1-.2-.2-.5-.3l-1.6-.8c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2 7 7 0 0 1-1.3-1.7c-.1-.2 0-.3.1-.4l.5-.6c.1-.2.1-.3 0-.5l-.7-1.6c-.2-.4-.3-.4-.5-.4h-.2z"/></svg> واتساب</a>
+          </div>
+        </div>
+      </section>
+
+      <p class="form-err" id="formErr" role="alert" hidden></p>
+
+      <button class="submit" id="submitBtn" type="submit">
+        <span id="submitTxt">احجز</span>
+        <svg id="submitIco" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>
+      </button>
+
+    </form>
+
+    <section class="done" id="done" hidden aria-live="polite">
+      <div class="done-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      </div>
+      <p class="done-title">تم الحجز</p>
+      <span class="done-num" id="doneNum">٠</span>
+      <p class="done-text" id="doneText"></p>
+      <p class="done-sub" id="doneSub"></p>
+      <p class="done-code" id="doneCode" hidden></p>
+      <div class="cta">
+        <a class="btn btn-wa" id="sendWa" href="#" target="_blank" rel="noopener">ابعت الحجز للعيادة على واتساب</a>
+        <a class="btn btn-call" href="index.html">الرئيسية</a>
+        <button class="btn btn-ghost" id="againBtn" type="button">حجز تاني</button>
+      </div>
+      <p class="done-note" id="doneNote">صوّر الشاشة دي، أو خد رقمك معاك.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer class="foot foot-mini">
+  <div class="wrap">
+    <p class="foot-name">بيت الشفاء</p>
+    <p class="foot-doc">د. هشام أحمد عبدالنعيم — أخصائي أمراض الباطنة</p>
+    <p class="foot-hours"><span class="open-badge" data-open aria-live="polite">يوميًا من ٥ لـ ١١ مساءً</span></p>
+    <p class="foot-phone"><a href="tel:01099639498" dir="ltr">01099639498</a></p>
+    <div class="foot-share">
+      <a class="foot-share-btn" href="#" data-share><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9V5l7 7-7 7v-4.1c-4.2 0-7.2 1.2-9.4 4.1.7-4.6 3.4-9 9.4-10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> شارك على واتساب</a>
+    </div>
+    <nav class="navrow" aria-label="روابط الموقع">
+      <a href="index.html">الرئيسية</a>
+      <a href="services.html">الخدمات</a>
+      <a href="faq.html">أسئلة شائعة</a>
+      <a href="with-you.html">هات معاك إيه</a>
+      <a href="home-visits.html">زيارات منزلية</a>
+      <a href="cancel.html">تعديل أو إلغاء حجز</a>
+      <a href="ask.html">اسأل قبل ما تيجي</a>
+      <a href="en.html" class="nav-en">English</a>
+    </nav>
+  </div>
+</footer>
+
+
+<div class="dock" aria-label="تواصل سريع">
+  <a class="dock-btn dock-call" href="tel:01099639498"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.2 2.4 3.2 4.4 5.6 5.6l1.9-1.9c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V19c0 .6-.4 1-1 1-8.3 0-15-6.7-15-15 0-.6.4-1 1-1h3.1c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1l-2 1.9z"/></svg> اتصال</a>
+  <a class="dock-btn dock-wa" href="https://wa.me/201099639498" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 0 1 0 16 8 8 0 0 1-4.1-1.1l-.4-.2-2.6.7.7-2.5-.2-.4A8 8 0 0 1 12 4zm-3 3.9c-.2 0-.5 0-.7.4-.3.4-.9 1-.9 2s.7 2 .8 2.1c.1.2 1.4 2.4 3.5 3.3 1.7.7 2.1.6 2.5.6.5 0 1.5-.5 1.7-1.1.2-.6.2-1 .2-1.1-.1-.1-.2-.2-.5-.3l-1.6-.8c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2 7 7 0 0 1-1.3-1.7c-.1-.2 0-.3.1-.4l.5-.6c.1-.2.1-.3 0-.5l-.7-1.6c-.2-.4-.3-.4-.5-.4h-.2z"/></svg> واتساب</a>
+</div>
+
+<script src="assets/js/motion.js?v=20261219135518" defer></script>
+<script src="assets/js/api-config.js?v=20261219135518" defer></script>
+<script src="assets/js/booking.js?v=20261219135518" defer></script>
+<script src="assets/js/site.js?v=20261219135518" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,323 @@
+/* =====================================================================
+   بيت الشفاء — صفحة الحجز + كارت الحجز في الصفحة الرئيسية
+   بيعتمد على متغيّرات style.css. transform/opacity بس، ويحترم
+   prefers-reduced-motion.
+   ===================================================================== */
+
+/* ---------- كارت «احجز دورك» في الصفحة الرئيسية ---------- */
+.block-book{position:relative;margin-bottom:26px}
+.book-card{
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;gap:14px;
+  background:var(--white);
+  border:1px solid #dcefeb;
+  border-radius:24px;
+  padding:17px 18px;
+  text-decoration:none;color:var(--ink);
+  box-shadow:0 12px 28px rgba(9,80,76,.10);
+}
+.book-card::before{
+  content:"";position:absolute;inset-block:0;inset-inline-start:0;width:7px;
+  background:linear-gradient(180deg,var(--yellow),var(--yellow-deep));
+}
+.book-ico{
+  width:52px;height:52px;flex:0 0 52px;border-radius:16px;
+  background:var(--teal-100);display:grid;place-items:center;
+}
+.book-ico svg{width:27px;height:27px;fill:none;stroke:var(--teal-700);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.book-txt{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}
+.book-title{font-weight:900;font-size:1.22rem;color:var(--teal-800);line-height:1.4}
+.book-line{font-weight:700;font-size:.93rem;color:#4a7d79;line-height:1.5}
+.book-go{
+  width:40px;height:40px;flex:0 0 40px;border-radius:50%;
+  background:var(--teal-800);display:grid;place-items:center;color:var(--yellow);
+  transition:transform .25s cubic-bezier(.22,.9,.3,1.3),background .25s ease;
+}
+.book-go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){
+  .js .book-card[data-rv].rv-in:hover{--rv-y:-5px;--sc:1.02;box-shadow:0 24px 48px rgba(5,60,58,.18)}
+  .js .book-card[data-rv].rv-in:hover .book-go{transform:translateX(-4px) scale(1.06);background:var(--teal-700)}
+  .js .book-card[data-rv].rv-in:hover .book-ico svg{transform:scale(1.06) rotate(-4deg)}
+}
+@media (hover:none){
+  .book-card:active{--sc:.985}
+}
+.book-ico svg{transition:transform .3s cubic-bezier(.22,.9,.3,1.3)}
+
+/* ---------- صفحة الحجز ---------- */
+.bookpage{position:relative;z-index:1;padding:20px 0 34px}
+.topbar-back{
+  background:rgba(255,255,255,.14);color:#fff;
+  border:1px solid rgba(255,255,255,.30);box-shadow:none;
+}
+.topbar-back svg{width:16px;height:16px}
+.topbar-back span{direction:rtl;font-feature-settings:normal}
+
+.page-head{text-align:center;padding:4px 0 20px}
+.ph-logo{width:64px;height:auto;margin:0 auto 6px;filter:drop-shadow(0 8px 18px rgba(5,60,58,.18))}
+.bookpage .ph-title{
+  grid-area:auto;
+  margin:0;font-size:clamp(1.85rem,8vw,2.5rem);line-height:1.25;
+  font-weight:900;color:var(--teal-800);letter-spacing:0;text-shadow:none;
+}
+.ph-sub{margin:4px 0 0;font-weight:700;color:#4a7d79;font-size:1rem}
+
+.book-form{margin:0}
+.fcard{
+  background:var(--white);
+  border:1px solid #dcefeb;
+  border-radius:var(--radius);
+  padding:15px 15px 17px;
+  box-shadow:0 10px 24px rgba(9,80,76,.07);
+  margin-bottom:16px;
+}
+.fcard-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.step{
+  width:30px;height:30px;flex:0 0 30px;border-radius:50%;
+  background:var(--teal-800);color:var(--yellow);
+  display:grid;place-items:center;font-weight:900;font-size:.95rem;
+}
+.fcard-head h2{margin:0;font-size:1.1rem;font-weight:900;color:var(--teal-800)}
+.opt-tag{
+  margin-inline-start:auto;font-size:.72rem;font-weight:800;color:#5f8b87;
+  background:#eef7f5;border:1px solid #dcefeb;border-radius:999px;padding:3px 11px;white-space:nowrap;
+}
+.fnote{margin:0 0 10px;font-size:.85rem;font-weight:600;color:#6d908d;line-height:1.6}
+
+.field{margin-bottom:12px}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-weight:800;font-size:.94rem;margin-bottom:6px;color:#17524f}
+.field input,.field textarea{
+  width:100%;font-family:inherit;font-size:1rem;font-weight:600;color:var(--ink);
+  background:#f7fcfb;border:1.5px solid #d6ebe7;border-radius:14px;
+  padding:12px 14px;line-height:1.6;
+  transition:border-color .18s ease, box-shadow .18s ease, background .18s ease;
+  -webkit-appearance:none;appearance:none;
+}
+.field input[dir="ltr"]{text-align:left}
+.field textarea{min-height:74px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#9ab5b2;font-weight:600}
+.field input:focus,.field textarea:focus{
+  outline:none;border-color:var(--teal-500);background:#fff;
+  box-shadow:0 0 0 4px rgba(18,160,148,.14);
+}
+.field.bad input,.field.bad textarea{border-color:#e2a63c;background:#fffdf6;box-shadow:0 0 0 4px rgba(226,166,60,.14)}
+.hint{margin:5px 0 0;font-size:.8rem;font-weight:600;color:#6d908d}
+
+/* ---------- اليوم ---------- */
+.dates{
+  display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.dates::-webkit-scrollbar{display:none}
+.date-chip{
+  flex:0 0 auto;font-family:inherit;cursor:pointer;
+  border:1.5px solid #d6ebe7;background:#fff;border-radius:14px;
+  padding:7px 13px;text-align:center;line-height:1.35;
+  font-weight:900;font-size:.9rem;color:var(--teal-800);
+  transition:transform .16s ease, background .18s ease, border-color .18s ease, color .18s ease;
+}
+.date-chip small{display:block;font-size:.72rem;font-weight:700;color:#7a9a97;margin-top:1px}
+.date-chip[aria-pressed="true"]{background:var(--teal-800);border-color:var(--teal-800);color:#fff}
+.date-chip[aria-pressed="true"] small{color:var(--yellow)}
+.date-chip:active{transform:scale(.96)}
+
+/* ---------- المواعيد ---------- */
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.slot{
+  font-family:inherit;cursor:pointer;
+  border:1.5px solid #d6ebe7;background:#fff;border-radius:12px;
+  padding:9px 2px;font-weight:800;font-size:.85rem;color:var(--teal-800);
+  transition:transform .16s ease, background .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.slot[aria-pressed="true"]{
+  background:var(--yellow);border-color:var(--yellow-deep);color:#3a2f00;
+  transform:scale(1.05);box-shadow:0 8px 18px rgba(240,192,0,.34);
+}
+.slot:active{transform:scale(.96)}
+.slot:disabled{opacity:.32;cursor:not-allowed;text-decoration:line-through}
+.slots-empty{margin:12px 0 0;font-weight:700;font-size:.9rem;color:#8a6a2a;background:#fff9e6;border:1px solid #f0e0ae;border-radius:12px;padding:10px 12px}
+
+/* ---------- الصور ---------- */
+.up-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.up-add{
+  aspect-ratio:1/1;
+  border:2px dashed #b9ded8;border-radius:16px;background:#f4fbfa;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  color:#3f8b85;font-weight:800;font-size:.8rem;cursor:pointer;text-align:center;
+  transition:background .18s ease,border-color .18s ease,transform .16s ease;
+}
+.up-add svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.up-add:active{transform:scale(.97)}
+.up-add.off{display:none}
+.thumb{
+  position:relative;aspect-ratio:1/1;border-radius:16px;overflow:hidden;
+  border:1px solid #dcefeb;background:#eef7f5;
+  animation:thumbIn .32s cubic-bezier(.22,.9,.3,1.2);
+}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb button{
+  position:absolute;inset-block-start:4px;inset-inline-end:4px;
+  width:25px;height:25px;border-radius:50%;border:0;
+  background:rgba(5,74,72,.86);color:#fff;font-weight:900;font-size:.9rem;line-height:1;
+  cursor:pointer;display:grid;place-items:center;padding:0;
+}
+@keyframes thumbIn{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:scale(1)}}
+.up-count{margin:9px 0 0;font-size:.82rem;font-weight:700;color:#6d908d;min-height:1.2em}
+
+/* ---------- زرار الحجز ---------- */
+.submit{
+  width:100%;border:0;border-radius:999px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:16px 20px;margin-top:4px;
+  font-family:inherit;font-weight:900;font-size:1.1rem;color:#3a2f00;
+  background:linear-gradient(135deg,var(--yellow),var(--yellow-deep));
+  box-shadow:0 14px 30px rgba(240,192,0,.34);
+  transition:transform .16s ease, box-shadow .2s ease, opacity .2s ease;
+}
+.submit svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.submit:active{transform:translateY(1px) scale(.995)}
+.submit[disabled]{opacity:.62;cursor:default}
+.submit.busy svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.form-err{
+  margin:12px 0 0;padding:12px 14px;border-radius:14px;
+  background:#fff8e8;border:1.5px solid #f0d9a4;color:#8a6a2a;
+  font-weight:800;font-size:.92rem;line-height:1.6;
+}
+.form-err a,.form-err button{
+  font-family:inherit;font-weight:900;color:var(--teal-800);
+  background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;font-size:.92rem;
+}
+.form-foot{margin:14px 0 0;text-align:center;font-size:.85rem;font-weight:700;color:#6d908d;line-height:1.7}
+.form-foot a{color:var(--teal-800);font-weight:900;text-decoration:none}
+
+/* ---------- شاشة التأكيد ---------- */
+.done{
+  position:relative;overflow:hidden;
+  background:var(--white);
+  border:1px solid #dcefeb;border-radius:26px;
+  padding:26px 18px 24px;text-align:center;
+  box-shadow:0 18px 40px rgba(9,80,76,.12);
+  animation:doneIn .55s cubic-bezier(.22,.9,.3,1.15) both;
+}
+@keyframes doneIn{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+.done::before{
+  content:"";position:absolute;inset-inline:0;top:0;height:6px;
+  background:linear-gradient(90deg,var(--yellow),var(--teal-500),var(--yellow));
+  background-size:200% 100%;
+  animation:shimmer 3.4s linear infinite;
+}
+@keyframes shimmer{to{background-position:200% 0}}
+.done-badge{
+  width:62px;height:62px;margin:2px auto 10px;border-radius:50%;
+  background:var(--teal-100);display:grid;place-items:center;
+  animation:pop .6s cubic-bezier(.22,.9,.3,1.4) .1s both;
+}
+@keyframes pop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+.done-badge svg{width:32px;height:32px;fill:none;stroke:var(--teal-700);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.done-title{margin:0;font-size:1.05rem;font-weight:900;color:#4a7d79;letter-spacing:.02em}
+.done-num{
+  display:grid;place-items:center;
+  width:96px;height:96px;margin:6px auto 2px;border-radius:50%;
+  background:linear-gradient(140deg,var(--yellow),var(--yellow-deep));
+  color:#3a2f00;font-size:2.9rem;font-weight:900;line-height:1;
+  font-feature-settings:"tnum";
+  box-shadow:0 14px 30px rgba(240,192,0,.36);
+  animation:pop .55s cubic-bezier(.22,.9,.3,1.35) .16s both;
+}
+.done-text{
+  margin:10px 0 0;font-size:1.14rem;font-weight:900;color:var(--teal-800);line-height:1.6;
+}
+.done-sub{margin:4px 0 0;font-size:.95rem;font-weight:700;color:#6d908d}
+.done-code{
+  display:inline-block;margin:12px 0 0;padding:7px 14px;border-radius:999px;
+  background:var(--teal-100);color:var(--teal-800);
+  font-size:.9rem;font-weight:900;letter-spacing:.04em;
+  direction:ltr;unicode-bidi:embed;font-feature-settings:"tnum";
+}
+.done .cta{margin-top:20px}
+.done-note{margin:16px 0 0;font-size:.82rem;font-weight:700;color:#93aeab}
+.btn-ghost{background:var(--white);color:var(--teal-800);box-shadow:none;border:2px solid var(--teal-100)}
+
+/* ---------- footer مختصر ---------- */
+.foot-mini{padding:22px 0 26px}
+.foot-mini .foot-logo{display:none}
+
+/* ---------- تابلت / ديسكتوب ---------- */
+@media (min-width:600px){
+  .slots{grid-template-columns:repeat(6,1fr)}
+  .up-grid{grid-template-columns:repeat(5,1fr)}
+  .fcard{padding:20px 22px 22px;margin-bottom:18px}
+  .field input,.field textarea{font-size:1.02rem}
+}
+@media (min-width:760px){
+  .bookpage{padding:26px 0 40px}
+  .book-form{max-width:620px;margin-inline:auto}
+  .page-head{padding-bottom:26px}
+  .ph-logo{width:74px}
+  .done{max-width:620px;margin-inline:auto;padding:32px 26px 28px}
+  .form-foot{max-width:620px;margin-inline:auto}
+  .submit{max-width:620px;margin-inline:auto}
+  .block-book{max-width:620px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .done,.done-badge,.thumb{animation:none!important}
+  .done::before{animation:none}
+  .submit.busy svg{animation:none}
+}
+
+
+/* ---------- بلوك «مش لاقي ميعاد مناسب» ---------- */
+.slot-help{
+  margin-top:16px;padding:14px 14px 16px;border-radius:18px;
+  background:#f4fbfa;border:1.5px dashed #b9ded8;text-align:center;
+}
+.slot-help-title{margin:0;font-weight:900;font-size:1.02rem;color:var(--teal-800)}
+.slot-help-line{margin:4px 0 0;font-size:.86rem;font-weight:700;color:#5f8b87;line-height:1.65}
+.slot-help .cta{margin-top:12px;gap:10px}
+.slot-help .btn{min-width:0;flex:1 1 0;padding:11px 14px;font-size:.95rem;box-shadow:0 8px 18px rgba(0,0,0,.10)}
+.slot-help .btn svg{width:17px;height:17px}
+
+/* ---------- تدرّج دخول كروت الخدمات ---------- */
+.services li:nth-child(3n+1){--d:0ms}
+.services li:nth-child(3n+2){--d:90ms}
+.services li:nth-child(3n+3){--d:180ms}
+
+
+/* ---------- الهيرو: سطر الكشوفات والزيارات ---------- */
+.hero-line{
+  margin:10px 0 0;font-weight:800;font-size:.95rem;line-height:1.6;
+  color:#dff5f1;text-shadow:0 2px 8px rgba(0,0,0,.18);
+}
+@media (min-width:920px){ .hero-line{font-size:1.02rem} }
+
+/* ---------- كارت الطوارئ: سطر الزيارات + قايمة الخدمات ---------- */
+.urgent-sub{
+  margin:6px 0 0;font-weight:800;font-size:.86rem;color:#c8ece6;line-height:1.6;
+}
+.urgent-list{
+  list-style:none;margin:10px 0 0;padding:0;
+  display:grid;gap:5px;
+}
+.urgent-list li{
+  display:flex;align-items:center;gap:8px;
+  font-weight:800;font-size:.85rem;color:#f0fbf9;line-height:1.5;
+}
+.urgent-list li::before{
+  content:"";width:5px;height:5px;flex:0 0 5px;border-radius:50%;
+  background:var(--yellow);
+}
+
+
+/* ---------- زرار «احجز» في الهيرو ---------- */
+.btn-book{background:var(--yellow);color:#3a2f00;box-shadow:0 12px 26px rgba(240,192,0,.30)}
+.hero-side{width:100%}
+.hero-side .cta{width:100%;max-width:380px;margin-inline:auto;flex-wrap:nowrap;gap:8px}
+.hero-side .cta .btn{min-width:0;flex:1 1 0;padding:12px 6px;font-size:.95rem;gap:6px}
+.hero-side .cta .btn svg{width:17px;height:17px;flex:0 0 17px}
+.hero-side .cta .btn-book svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+
