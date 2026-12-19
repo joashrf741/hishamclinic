@@ -1,4 +1,4 @@
-/* بيت الشفاء — سكربت مشترك لكل الصفحات:
+/* عيادة د. هشام أحمد — سكربت مشترك لكل الصفحات:
    بادج «مفتوح دلوقتي» · مشاركة على واتساب · خريطة بتحمّل عند الطلب ·
    أقرب مواعيد النهاردة في صفحة الحجز · فورم الإلغاء وفورم السؤال */
 (function () {
@@ -8,7 +8,8 @@
   (function intro() {
     if (!document.documentElement.className.match(/bs-intro-on/)) return;
     var root = document.documentElement;
-    var lock = document.querySelector('.topbar .brand-lockup');
+    var lock = document.querySelector('.topbar .brand-logo');
+    var nameEl = document.querySelector('.topbar .brand-text');
     var ov = null, guard = null, finished = false;
 
     function clear() {
@@ -19,6 +20,7 @@
       if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
       ov = null;
       if (lock) { lock.style.transition = ''; lock.style.clipPath = ''; lock.style.webkitClipPath = ''; }
+      if (nameEl) nameEl.style.opacity = '';
     }
     /* فشل آمن: مهما حصل، الصفحة تفتح عادي في أقل من ٣ ثواني */
     guard = setTimeout(clear, 2800);
@@ -28,8 +30,8 @@
       var r = lock.getBoundingClientRect();
       if (!r.width) { clear(); return; }
       var vw = window.innerWidth, vh = window.innerHeight;
-      var CLIP = 'inset(0 0 0 65.5%)';   /* اللوجو بس من غير الاسم */
-      var markFrac = 0.345;              /* نسبة عرض اللوجو من الصورة */
+      var CLIP = 'none';                 /* المارك لوحده — مفيش قص */
+      var markFrac = 1;                  /* المارك هو الصورة نفسها */
 
       ov = document.createElement('div');
       ov.className = 'bs-intro2';
@@ -75,11 +77,8 @@
           ov = null;
         }, 240);
         setTimeout(function () {
-          if (!lock) return;
-          lock.style.transition = 'clip-path .62s ease, -webkit-clip-path .62s ease';
-          lock.style.clipPath = 'inset(0 0 0 0)';
-          lock.style.webkitClipPath = 'inset(0 0 0 0)';
-          setTimeout(clear, 760);
+          if (nameEl) nameEl.style.opacity = '1';
+          setTimeout(clear, 620);
         }, 140);
       }, 1000);
     } catch (e) { clear(); }
@@ -114,12 +113,12 @@
     var btns = document.querySelectorAll('[data-share]');
     if (!btns.length) return;
     var base = location.href.replace(/[^\/]*$/, '');
-    var text = 'احجز دورك في عيادة بيت الشفاء: ' + base + 'booking.html';
+    var text = 'احجز دورك في عيادة د. هشام أحمد: ' + base + 'booking.html';
     for (var i = 0; i < btns.length; i++) {
       btns[i].addEventListener('click', function (e) {
         e.preventDefault();
         if (navigator.share) {
-          navigator.share({ title: 'بيت الشفاء', text: text, url: base + 'booking.html' }).catch(function () {});
+          navigator.share({ title: 'عيادة د. هشام أحمد', text: text, url: base + 'booking.html' }).catch(function () {});
           return;
         }
         window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
@@ -201,7 +200,7 @@
         $('cPhone').focus(); return;
       }
       err.hidden = true;
-      var L = ['طلب ' + type + ' — عيادة بيت الشفاء', '', 'الموبايل: ' + phone];
+      var L = ['طلب ' + type + ' — عيادة د. هشام أحمد', '', 'الموبايل: ' + phone];
       if (num) L.push('رقم الحجز: ' + num);
       if (when) L.push('التفاصيل: ' + when);
       L.push('', '(من صفحة تعديل أو إلغاء الحجز)');
@@ -223,7 +222,7 @@
       if (phone.length < 10) { err.hidden = false; err.textContent = 'اكتب رقم موبايل صحيح.'; $('aPhone').focus(); return; }
       if (q.length < 5) { err.hidden = false; err.textContent = 'اكتب سؤالك.'; $('aQ').focus(); return; }
       err.hidden = true;
-      waOpen(['سؤال قبل الحضور — عيادة بيت الشفاء', '', 'الاسم: ' + name, 'الموبايل: ' + phone, '', q, '', '(من صفحة اسأل قبل ما تيجي)'].join('\n'));
+      waOpen(['سؤال قبل الحضور — عيادة د. هشام أحمد', '', 'الاسم: ' + name, 'الموبايل: ' + phone, '', q, '', '(من صفحة اسأل قبل ما تيجي)'].join('\n'));
     });
   })();
 
